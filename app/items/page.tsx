@@ -2,7 +2,7 @@ import Link from 'next/link';
 
 export default function ItemsPage() {
   return (
-    <main className="min-h-screen bg-gradient-to-br from-slate-900 to-slate-800 text-white">
+    <main className="min-h-screen bg-linear-to-br from-slate-900 to-slate-800 text-white">
       <div className="max-w-6xl mx-auto px-4 py-8">
         <div className="flex justify-between items-center mb-8">
           <h1 className="text-4xl font-bold">Items</h1>
