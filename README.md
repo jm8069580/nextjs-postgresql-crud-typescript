@@ -1,36 +1,161 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Next.js 16 PostgreSQL CRUD with TypeScript
 
-## Getting Started
+A modern, fully-typed CRUD application built with Next.js 16, PostgreSQL, TypeScript, and Zod validation.
 
-First, run the development server:
+## 🚀 Tech Stack
+
+- **Next.js 16.2.2** - React framework with App Router
+- **TypeScript 5** - Type safety
+- **PostgreSQL** - Database
+- **Zod** - Schema validation
+- **Tailwind CSS 4** - Styling
+- **pg** - PostgreSQL client
+
+## 📁 Project Structure
+
+```
+src/
+├── db/
+│   └── client.ts          # PostgreSQL connection pool
+├── lib/
+│   ├── types.ts           # TypeScript types
+│   └── validation.ts      # Zod schemas
+├── services/
+│   └── itemService.ts     # Business logic
+└── components/
+    └── .gitkeep           # Reusable React components
+
+app/
+├── api/
+│   └── items/
+│       ├── route.ts       # GET all, POST create
+│       └── [id]/route.ts  # GET, PUT, DELETE
+├── items/
+│   ├── page.tsx           # List view
+│   ├── create/page.tsx    # Create form
+│   └── [id]/page.tsx      # Detail view
+├── layout.tsx             # Root layout
+├── page.tsx               # Home page
+└── globals.css            # Global styles
+```
+
+## 🔧 Setup
+
+### 1. Install Dependencies
+
+```bash
+npm install
+```
+
+### 2. Environment Variables
+
+Copy `.env.example` to `.env.local`:
+
+```bash
+cp .env.example .env.local
+```
+
+Update with your PostgreSQL connection string:
+
+```env
+DATABASE_URL=postgresql://user:password@localhost:5432/database_name
+NODE_ENV=development
+```
+
+### 3. Create Database Schema
+
+Run this SQL to set up the items table:
+
+```sql
+CREATE TABLE items (
+  id SERIAL PRIMARY KEY,
+  name VARCHAR(255) NOT NULL,
+  description TEXT,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+```
+
+### 4. Run Development Server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 📚 API Endpoints
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Get All Items
+```http
+GET /api/items
+```
 
-## Learn More
+### Create Item
+```http
+POST /api/items
+Content-Type: application/json
 
-To learn more about Next.js, take a look at the following resources:
+{
+  "name": "Item name",
+  "description": "Optional description"
+}
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Get Item by ID
+```http
+GET /api/items/:id
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Update Item
+```http
+PUT /api/items/:id
+Content-Type: application/json
 
-## Deploy on Vercel
+{
+  "name": "Updated name",
+  "description": "Updated description"
+}
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Delete Item
+```http
+DELETE /api/items/:id
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 🎯 Features
+
+✅ Full CRUD operations  
+✅ Type-safe database operations  
+✅ Request validation with Zod  
+✅ Error handling  
+✅ Modern React with Server/Client Components  
+✅ Tailwind CSS styling  
+✅ PostgreSQL integration  
+
+## 📝 Development
+
+### Linting
+```bash
+npm run lint
+```
+
+### Build
+```bash
+npm run build
+```
+
+### Production
+```bash
+npm run start
+```
+
+## 🛠️ Customization
+
+Edit `src/lib/types.ts` to add more fields to the Item model.
+Update `src/lib/validation.ts` to add validation rules.
+Modify `src/services/itemService.ts` to change business logic.
+
+## 📄 License
+
+MIT
