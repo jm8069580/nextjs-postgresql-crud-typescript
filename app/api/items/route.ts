@@ -1,6 +1,7 @@
 import { itemService } from '@/services/itemService';
 import { CreateItemSchema } from '@/lib/validation';
 import { NextRequest, NextResponse } from 'next/server';
+import { ZodError } from 'zod';
 
 export async function GET() {
   try {
@@ -15,20 +16,22 @@ export async function GET() {
   }
 }
 
-export async function POST(request: NextRequest, res) {
+export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
     const data = CreateItemSchema.parse(body);
     const item = await itemService.create(data);
     return NextResponse.json(item, { status: 201 });
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error('POST /api/items error:', error);
-    if (error.name === 'ZodError') {
+
+    if (error instanceof ZodError) {
       return NextResponse.json(
-        { error: 'Validation failed', details: error.errors },
+        { error: 'Validation failed', details: error },
         { status: 400 }
       );
     }
+
     return NextResponse.json(
       { error: 'Failed to create item' },
       { status: 500 }
